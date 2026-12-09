@@ -51,6 +51,8 @@ internal partial class MainForm : Form {
     notifyIcon.Text = Updater.ApplicationTitle;
 
     TryApplyUIFont();
+    ApplyDefaultColumnWidths();
+    updateView.FontChanged += updateView_FontChanged;
     RestorePosition();
 
     if (Program.TestArg("-tray")) {
@@ -606,6 +608,7 @@ internal partial class MainForm : Form {
     }
 
     updateView.Items.AddRange(items.ToArray());
+    StretchTitleColumn();
 
     // Note: this has caused issues in the past
     //updateView.SetGroupState(ListViewGroupState.Collapsible);
@@ -1664,17 +1667,40 @@ compact.exe /CompactOS:always";
     }
   }
 
-  private void updateView_SizeChanged(object sender, EventArgs e) {
+  private void ApplyDefaultColumnWidths() {
+    var font = updateView.Font;
+    var padding = TextRenderer.MeasureText("W", font).Width;
+    int Fit(int column, string sample) =>
+        Math.Max(TextRenderer.MeasureText(sample, font).Width, TextRenderer.MeasureText(updateView.Columns[column].Text, font).Width) + padding;
+
+    updateView.Columns[1].Width = Fit(1, "Definition Updates");
+    updateView.Columns[2].Width = Fit(2, "Application ID");
+    updateView.Columns[3].Width = Fit(3, new DateTime(2088, 12, 28).ToString(CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern));
+    updateView.Columns[4].Width = Fit(4, "888.88 MB");
+    updateView.Columns[5].Width = Fit(5, "Downloaded (!)");
+    StretchTitleColumn();
+  }
+
+  private void StretchTitleColumn() {
     var otherColumnsWidth = 0;
     for (var i = 1; i < updateView.Columns.Count; i++)
       otherColumnsWidth += updateView.Columns[i].Width;
-    updateView.Columns[0].Width = updateView.Width - otherColumnsWidth - 30;
+    var minWidth = TextRenderer.MeasureText("Title", updateView.Font).Width * 4;
+    updateView.Columns[0].Width = Math.Max(minWidth, updateView.ClientSize.Width - otherColumnsWidth);
+  }
+
+  private void updateView_SizeChanged(object sender, EventArgs e) {
+    StretchTitleColumn();
+  }
+
+  private void updateView_FontChanged(object sender, EventArgs e) {
+    ApplyDefaultColumnWidths();
   }
 
   private void UpdateView_ColumnWidthChanged(object sender, ColumnWidthChangedEventArgs e) {
     if (e.ColumnIndex == 0)
       return;
-    updateView_SizeChanged(sender, EventArgs.Empty);
+    StretchTitleColumn();
   }
 
   private void selectUIFontToolStripMenuItem_Click(object sender, EventArgs e) {
