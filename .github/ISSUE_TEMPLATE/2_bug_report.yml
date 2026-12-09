@@ -6,77 +6,90 @@ body:
     attributes:
       value: |
         > [!IMPORTANT]
-        > Before you start, check if there are already open or resolved similar issues.
-  
+        > Before you start, [search the existing issues](https://github.com/sergiye/winUpdateMiniTool/issues?q=is%3Aissue) for a similar problem and check that it still happens in the [latest release](https://github.com/sergiye/winUpdateMiniTool/releases/latest).
+
   - type: input
     id: version
     attributes:
-      label: Version
-      description: Which App version do you use?
+      label: App version
+      description: Shown in Help > About.
       placeholder: e.g. 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: build
+    attributes:
+      label: App build
+      description: Which download do you use?
+      options:
+        - .NET Framework 4.7.2
+        - .NET 8
+        - Not sure
     validations:
       required: true
   - type: input
     id: os
     attributes:
-      label: OS
-      description: Which operating system do you use?
-      placeholder: e.g. Windows 11 24H2 build 26100
+      label: Windows version
+      description: Edition, version and build, as shown by `winver`.
+      placeholder: e.g. Windows 11 Pro 24H2 build 26100.2605
     validations:
       required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Update source
+      description: Which source was selected in the app?
+      options:
+        - Windows Update
+        - Microsoft Update
+        - Offline (wsusscn2.cab)
+        - Other
+        - Not related
+  - type: checkboxes
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - label: The app runs as administrator
+        - label: Windows Update is managed by an organization (Group Policy, WSUS, Intune)
   - type: textarea
-    id: troubleshoot
+    id: problem
     attributes:
       label: What is wrong?
-      description: Provide detailed description of what is wrong or does not work as expected.
-      placeholder: Provide detailed description of what is wrong or does not work as expected.
-    validations:
-      required: true
-  - type: textarea
-    id: description
-    attributes:
-      label: What did you try already?
-      description: Provide detailed description of how did you troubleshoot the issue and what have you tried already.
-      placeholder: Provide detailed description of how did you troubleshoot the issue and what have you tried already.
+      description: Describe what happens, including the exact text of any error message.
     validations:
       required: true
   - type: textarea
     id: reproduce
     attributes:
       label: How to reproduce the bug?
-      description: Describe how to reproduce the behavior. Be as specific as possible and provide as many details as possible.
+      description: Be as specific as possible.
       placeholder: |
-        1. Go to '...'
-        2. Click on '....'
-        3. Scroll down to '....'
-        4. See error
+        1. Click '...'
+        2. Select '...'
+        3. See error
     validations:
       required: true
   - type: textarea
-    id: expected-behaviour
+    id: expected
     attributes:
-      label: What is the behavior that you expected?
-      description: Describe what did you expect would happen.
-      placeholder: Describe what did you expect would happen.
+      label: What did you expect to happen?
     validations:
       required: true
   - type: textarea
     id: logs
     attributes:
-      label: Logs
-      placeholder: Please drag and drop log files here.
-      description: Please drag and drop log files here.
-    validations:
-      required: true
+      label: Log
+      description: Right-click the log panel at the bottom of the main window, choose Copy and paste the text here.
+      render: text
+  - type: textarea
+    id: tried
+    attributes:
+      label: What did you try already?
+      description: Workarounds or troubleshooting steps you have taken, if any.
   - type: textarea
     id: additional
     attributes:
       label: Additional information
-      description: If applicable, add screenshots or other relevant information to help explain your problem.
-  - type: checkboxes
-    id: confirmed
-    attributes:
-      label: Starred
-      options:
-        - label: Have you starred the repository yet?
-          required: true
+      description: Screenshots or anything else that helps explain the problem.

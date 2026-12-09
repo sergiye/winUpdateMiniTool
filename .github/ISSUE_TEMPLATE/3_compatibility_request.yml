@@ -1,59 +1,94 @@
 name: Compatibility Request
-description: Request support for a device that is not supported
+description: The app does not work on a specific Windows version or edition
 labels: ["compatibility"]
 body:
   - type: markdown
     attributes:
       value: |
         > [!IMPORTANT]
-        > Before you start, check if there are already open or resolved similar issues.
-  
+        > Before you start, [search the existing issues](https://github.com/sergiye/winUpdateMiniTool/issues?q=is%3Aissue) for the same Windows version or edition.
+        > If the app works on your Windows in general but a single feature fails, use the Bug Report template instead.
+
   - type: input
     id: version
     attributes:
-      label: Version
-      description: Which App version do you use?
+      label: App version
+      description: Shown in Help > About.
       placeholder: e.g. 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: build
+    attributes:
+      label: App build
+      description: Which download do you use?
+      options:
+        - .NET Framework 4.7.2
+        - .NET 8
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Windows edition
+      options:
+        - Home
+        - Pro / Pro for Workstations
+        - Enterprise / Education
+        - Enterprise LTSC / LTSB
+        - IoT Enterprise
+        - Windows Server
+        - Insider Preview
+        - Other
     validations:
       required: true
   - type: input
     id: os
     attributes:
-      label: OS
-      description: Which operating system do you use?
-      placeholder: e.g. Windows 11 24H2 build 26100
+      label: Windows version
+      description: Version and build, as shown by `winver`.
+      placeholder: e.g. Windows 10 Enterprise LTSC 2021, 21H2 build 19044.5247
     validations:
       required: true
-  - type: textarea
-    id: what-was-test
+  - type: dropdown
+    id: architecture
     attributes:
-      label: Which features of the application did you test?
-      description: A clear and concise description of features that were tested.
-      placeholder: Type here...
+      label: Architecture
+      options:
+        - x64
+        - x86
+        - ARM64
     validations:
       required: true
+  - type: checkboxes
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - label: The app runs as administrator
+        - label: Windows Update is managed by an organization (Group Policy, WSUS, Intune)
+        - label: Windows Update components were removed or modified by a third-party tool
   - type: textarea
     id: what-is-broken
     attributes:
-      label: Which features of the application do not work as expected?
-      description: A clear and concise description of features that do not work as expected.
-      placeholder: Type here...
+      label: What does not work?
+      description: Describe what fails, including the exact text of any error message.
     validations:
       required: true
   - type: textarea
+    id: what-works
+    attributes:
+      label: What works?
+      description: Features you tried that work as expected (search, install, hide, Automatic Update settings, etc.).
+  - type: textarea
     id: logs
     attributes:
-      label: Logs
-      description: If you encountered problems, please drag and drop log files here.
+      label: Log
+      description: Right-click the log panel at the bottom of the main window, choose Copy and paste the text here.
+      render: text
   - type: textarea
     id: additional
     attributes:
       label: Additional information
-      description: If applicable, add screenshots or other relevant information to help explain your problem.
-  - type: checkboxes
-    id: confirmed
-    attributes:
-      label: Starred
-      options:
-        - label: Have you starred the repository yet?
-          required: true
+      description: Screenshots or anything else that helps explain the problem.
